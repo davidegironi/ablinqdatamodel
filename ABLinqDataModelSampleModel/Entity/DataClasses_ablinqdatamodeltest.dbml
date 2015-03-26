@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="tst_ablinqdatamodeltest" Class="DataClasses_ablinqdatamodeltestDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.244;Initial Catalog=tst_ablinqdatamodeltest;Persist Security Info=True;User ID=sa" SettingsObjectName="AB.LinqDataModelSample.Model.Properties.Settings" SettingsPropertyName="tst_ablinqdatamodeltestConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.blogs" Member="blogs">
+    <Type Name="blog">
+      <Column Name="blogs_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="blogs_title" Type="System.String" DbType="VarChar(256) NOT NULL" CanBeNull="false" />
+      <Column Name="blogs_description" Type="System.String" DbType="Text NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+      <Association Name="blog_post" Member="posts" ThisKey="blogs_id" OtherKey="blogs_id" Type="post" />
+    </Type>
+  </Table>
+  <Table Name="dbo.posts" Member="posts">
+    <Type Name="post">
+      <Column Name="posts_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="blogs_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="posts_title" Type="System.String" DbType="VarChar(256) NOT NULL" CanBeNull="false" />
+      <Column Name="posts_text" Type="System.String" DbType="Text NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+      <Column Name="posts_username" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="posts_email" Type="System.String" DbType="VarChar(128) NOT NULL" CanBeNull="false" />
+      <Association Name="blog_post" Member="blog" ThisKey="blogs_id" OtherKey="blogs_id" Type="blog" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
