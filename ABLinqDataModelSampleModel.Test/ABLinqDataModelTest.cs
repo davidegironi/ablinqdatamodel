@@ -26,13 +26,6 @@ namespace AB.LinqDataModelSample.Model.Test
             sqlConnection.ConnectionString = ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"];
             sqlConnection.Open();
 
-            new SqlCommand(@"DELETE FROM footertextdesc", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM footertext", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM tagsextradetached", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM tagsextra", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM poststotags", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM tags", sqlConnection).ExecuteNonQuery();
-            new SqlCommand(@"DELETE FROM comments", sqlConnection).ExecuteNonQuery();
             new SqlCommand(@"DELETE FROM posts", sqlConnection).ExecuteNonQuery();
             new SqlCommand(@"DELETE FROM blogs", sqlConnection).ExecuteNonQuery();
         }
