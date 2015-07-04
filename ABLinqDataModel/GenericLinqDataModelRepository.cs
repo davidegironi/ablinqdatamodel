@@ -53,12 +53,11 @@ namespace AB.LinqData.Model
         }
 
         /// <summary>
-        /// Get Entites from the context, using a predicate, eventually load related object using navigationProperties
+        /// Get Entites from the context, using a predicate
         /// </summary>
         /// <param name="predicate"></param>
-        /// <param name="navigationProperties"></param>
         /// <returns></returns>
-        public virtual IList<T> List(Func<T, bool> predicate, params Expression<Func<T, object>>[] navigationProperties)
+        public virtual IList<T> List(Func<T, bool> predicate)
         {
             List<T> list = new List<T>();
             using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
@@ -76,13 +75,12 @@ namespace AB.LinqData.Model
         }
 
         /// <summary>
-        /// Get All Entites from the context, using a predicate, eventually load related object using navigationProperties
+        /// Get All Entites from the context
         /// </summary>
-        /// <param name="navigationProperties"></param>
         /// <returns></returns>
-        public IList<T> List(params Expression<Func<T, object>>[] navigationProperties)
+        public IList<T> List()
         {
-            return List(null, navigationProperties);
+            return List(null);
         }
 
         /// <summary>
@@ -164,7 +162,7 @@ namespace AB.LinqData.Model
         /// <param name="item"></param>
         public virtual void Update(T item)
         {
-            //udpate item
+            //update item
             using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
             {
                 var oldItem = context.GetTable<T>().Where(s => s == item).SingleOrDefault(); //find previous item

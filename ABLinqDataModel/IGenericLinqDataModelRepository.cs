@@ -15,8 +15,8 @@ namespace AB.LinqData.Model
         where T : class
         where M : class
     {
-        IList<T> List(Func<T, bool> predicate, params Expression<Func<T, object>>[] navigationProperties);
-        IList<T> List(params Expression<Func<T, object>>[] navigationProperties);
+        IList<T> List(Func<T, bool> predicate);
+        IList<T> List();
         void Add(T item);
         bool Add(ref string[] errors, ref string exceptionTrace, T item);
         void Update(T item);
