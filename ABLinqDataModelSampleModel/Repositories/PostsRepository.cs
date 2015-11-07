@@ -1,8 +1,7 @@
-﻿using System.Linq;
-using System.Collections.Generic;
-using System.Text.RegularExpressions;
-using AB.LinqData.Model;
+﻿using AB.LinqData.Model;
 using AB.LinqDataModelSample.Model.Entity;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace AB.LinqDataModelSample.Model.Repositories
 {
@@ -38,13 +37,13 @@ namespace AB.LinqDataModelSample.Model.Repositories
 
             if (ret)
             {
-                if (List(r => r.posts_title == item.posts_title).Count() > 0)
+                if (Any(r => r.posts_title == item.posts_title))
                 {
                     ret = false;
                     errors = errors.Concat(new string[] { "Post already inserted." }).ToArray();
                 }
             }
-            
+
             return ret;
         }
     }

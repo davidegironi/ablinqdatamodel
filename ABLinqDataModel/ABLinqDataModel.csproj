@@ -41,7 +41,27 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="GenericLinqDataModel.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Order.cs" />
+    <Compile Include="GenericLinqDataModelRepository.CanRemove.cs" />
+    <Compile Include="GenericLinqDataModelRepository.CanUpdate.cs" />
+    <Compile Include="GenericLinqDataModelRepository.CanAdd.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Remove.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Update.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Add.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Max.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Min.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Average.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Sum.cs" />
+    <Compile Include="GenericLinqDataModelRepository.LongCount.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Count.cs" />
+    <Compile Include="GenericLinqDataModelRepository.Any.cs" />
+    <Compile Include="GenericLinqDataModelRepository.FirstOrDefault.cs" />
+    <Compile Include="GenericLinqDataModelRepository.List.cs" />
     <Compile Include="GenericLinqDataModelRepository.cs" />
+    <Compile Include="Helpers\ABLinqPredicateBuilder.cs" />
+    <Compile Include="Helpers\ABLinqDataTableUtils.cs" />
+    <Compile Include="IGenericLinqDataOrder.cs" />
+    <Compile Include="GenericLinqDataOrder.cs" />
     <Compile Include="IGenericLinqDataModelRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
