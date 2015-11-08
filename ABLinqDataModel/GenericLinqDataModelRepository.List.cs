@@ -60,26 +60,26 @@ namespace AB.LinqData.Model
                     }
 
                     //limits
-                    if (skip != null && take != null)
+                    if (skip == null && take == null)
+                        ret = dbQueryOrderd.ToList<T>();
+                    else if (skip != null && take != null)
                         ret = dbQueryOrderd.Skip((int)skip).Take((int)take).ToList<T>();
                     else if (skip != null && take == null)
                         ret = dbQueryOrderd.Skip((int)skip).ToList<T>();
                     else if (skip == null && take != null)
                         ret = dbQueryOrderd.Take((int)take).ToList<T>();
-                    else if (skip == null && take == null)
-                        ret = dbQueryOrderd.ToList<T>();
                 }
                 else
                 {
                     //limits
-                    if (skip != null && take != null)
+                    if (skip == null && take == null)
+                        ret = dbQuery.ToList<T>();
+                    else if (skip != null && take != null)
                         ret = dbQuery.Skip((int)skip).Take((int)take).ToList<T>();
                     else if (skip != null && take == null)
                         ret = dbQuery.Skip((int)skip).ToList<T>();
                     else if (skip == null && take != null)
                         ret = dbQuery.Take((int)take).ToList<T>();
-                    else if (skip == null && take == null)
-                        ret = dbQuery.ToList<T>();
                 }
             }
             return ret;
