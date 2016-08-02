@@ -31,6 +31,18 @@ namespace AB.LinqData.Model
         }
 
         /// <summary>
+        /// Remove items
+        /// </summary>
+        /// <param name="items"></param>
+        public void Remove(T[] items)
+        {
+            foreach (T item in items)
+            {
+                Remove(item);
+            }
+        }
+
+        /// <summary>
         /// Remove an item, do check actions, return error messages, if any exception raised build the exception string
         /// </summary>
         /// <param name="errors"></param>
@@ -88,5 +100,27 @@ namespace AB.LinqData.Model
 
             return ret;
         }
+
+        /// <summary>
+        /// Remove items, do check actions, return error messages, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Remove(ref string[] errors, ref string exceptionTrace, T[] items)
+        {
+            bool ret = false;
+
+            foreach (T item in items)
+            {
+                ret = Remove(ref errors, ref exceptionTrace, item);
+                if (!ret)
+                    break;
+            }
+
+            return ret;
+        }
+
     }
 }
