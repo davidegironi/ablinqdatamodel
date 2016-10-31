@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 
-namespace AB.Data.Model.Helpers
+namespace AB.LinqData.Model.Helpers
 {
     /// <summary>
     /// Dynamic query in LINQ using a Predicate Builder

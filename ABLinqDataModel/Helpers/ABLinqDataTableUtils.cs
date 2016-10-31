@@ -11,7 +11,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Reflection;
 
-namespace DG.Data.Model.Helpers
+namespace DG.LinqData.Model.Helpers
 {
     public static class ABLinqDataTableUtils
     {
