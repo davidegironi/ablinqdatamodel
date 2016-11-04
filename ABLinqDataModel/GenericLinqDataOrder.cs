@@ -11,23 +11,18 @@ using System.Linq.Expressions;
 
 namespace AB.LinqData.Model
 {
-    public class GenericLinqDataOrder<T> : IGenericLinqDataOrder<T>
+    public class GenericLinqDataOrder<T, TKey> : IGenericLinqDataOrder<T>
         where T : class
     {
         /// <summary>
-        /// Sorting directions
-        /// </summary>
-        public enum Sort { Ascending, Descending };
-
-        /// <summary>
         /// Sorting direction
         /// </summary>
-        public Sort Direction { get; private set; }
+        public bool SortAscending { get; set; }
 
         /// <summary>
         /// Entity selector
         /// </summary>
-        public Expression<Func<T, object>> Selector { get; private set; }
+        public Expression<Func<T, TKey>> Selector { get; private set; }
 
         /// <summary>
         /// Caller
@@ -41,7 +36,7 @@ namespace AB.LinqData.Model
         public GenericLinqDataOrder(object caller)
         {
             _caller = caller;
-            Direction = Sort.Ascending;
+            SortAscending = true;
             Selector = null;
         }
 
@@ -50,77 +45,130 @@ namespace AB.LinqData.Model
         /// </summary>
         /// <param name="caller"></param>
         /// <param name="selector"></param>
-        /// <param name="direction"></param>
-        public GenericLinqDataOrder(object caller, Expression<Func<T, object>> selector, Sort direction)
+        /// <param name="sortAscending"></param>
+        public GenericLinqDataOrder(object caller, Expression<Func<T, TKey>> selector, bool sortAscending)
         {
             _caller = caller;
-            Direction = direction;
+            SortAscending = sortAscending;
             Selector = selector;
         }
 
         /// <summary>
-        /// Get the parent GenericLinqDataOrder
+        /// Get the parent IGenericLinqDataOrder
         /// </summary>
-        public GenericLinqDataOrder<T> Parent
+        public IGenericLinqDataOrder<T> GetParent()
         {
-            get
-            {
-                if (_caller.GetType() == typeof(GenericLinqDataOrder<T>))
-                    return (GenericLinqDataOrder<T>)_caller;
-                else
-                    return null;
-            }
-        }
-
-        /// <summary>
-        /// Check if has a GenericLinqDataOrder parent
-        /// </summary>
-        /// <returns></returns>
-        public bool HasParent()
-        {
-            if (_caller.GetType() != typeof(GenericLinqDataOrder<T>))
-                return false;
-            return true;
+            IGenericLinqDataOrder<T> parent = _caller as IGenericLinqDataOrder<T>;
+            if (parent != null)
+                return parent;
+            else
+                return null;
         }
 
         /// <summary>
         /// Ascending order
         /// </summary>
+        /// <typeparam name="TKey1"></typeparam>
         /// <param name="selector"></param>
         /// <returns></returns>
-        public IGenericLinqDataOrder<T> ThenBy(Expression<Func<T, object>> selector)
+        public IGenericLinqDataOrder<T> ThenBy<TKey1>(Expression<Func<T, TKey1>> selector)
         {
-            return new GenericLinqDataOrder<T>(this, selector, GenericLinqDataOrder<T>.Sort.Ascending);
+            return new GenericLinqDataOrder<T, TKey1>(this, selector, true);
         }
 
         /// <summary>
         /// Descending order
         /// </summary>
+        /// <typeparam name="TKey1"></typeparam>
         /// <param name="selector"></param>
         /// <returns></returns>
-        public IGenericLinqDataOrder<T> ThenByDescending(Expression<Func<T, object>> selector)
+        public IGenericLinqDataOrder<T> ThenByDescending<TKey1>(Expression<Func<T, TKey1>> selector)
         {
-            return new GenericLinqDataOrder<T>(this, selector, GenericLinqDataOrder<T>.Sort.Descending);
+            return new GenericLinqDataOrder<T, TKey1>(this, selector, false);
         }
 
         /// <summary>
-        /// Build the reversed array that can be used to evaluate ordered selectors
+        /// Apply order to query
         /// </summary>
-        /// <param name="order"></param>
+        /// <param name="query"></param>
         /// <returns></returns>
-        public static GenericLinqDataOrder<T>[] ToArray(GenericLinqDataOrder<T> order)
+        public IOrderedQueryable<T> ApplyOrders(IQueryable<T> query)
         {
-            GenericLinqDataOrder<T>[] ret = new GenericLinqDataOrder<T>[] { };
-            GenericLinqDataOrder<T> currentOrder = order;
+            //get the order list
+            IGenericLinqDataOrder<T>[] orderlist = new IGenericLinqDataOrder<T>[] { };
+            IGenericLinqDataOrder<T> currentOrder = this;
             while (currentOrder != null)
             {
-                ret = ret.Concat(new GenericLinqDataOrder<T>[] { new GenericLinqDataOrder<T>(null, currentOrder.Selector, currentOrder.Direction) }).ToArray();
-                if (currentOrder.HasParent())
-                    currentOrder = currentOrder.Parent;
+                orderlist = orderlist.Concat(new IGenericLinqDataOrder<T>[] { currentOrder }).ToArray();
+                IGenericLinqDataOrder<T> parentOrder = currentOrder.GetParent();
+                if (parentOrder != null)
+                    currentOrder = parentOrder;
                 else
                     currentOrder = null;
             }
-            return ret.Reverse().ToArray();
+            orderlist = orderlist.Reverse().ToArray();
+
+            //build the ordered query
+            IOrderedQueryable<T> queryOrdered = null;
+            foreach (IGenericLinqDataOrder<T> order in orderlist)
+            {
+                if (queryOrdered == null)
+                {
+                    if (order.SortAscending)
+                        queryOrdered = order.ApplyOrderByAscending(query);
+                    else
+                        queryOrdered = order.ApplyOrderByDescending(query);
+                }
+                else
+                {
+                    if (order.SortAscending)
+                        queryOrdered = order.ApplyThenByAscending(queryOrdered);
+                    else
+                        queryOrdered = order.ApplyThenByDescending(queryOrdered);
+                }
+            }
+
+            return queryOrdered;
+        }
+
+        /// <summary>
+        /// Apply order to query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public IOrderedQueryable<T> ApplyOrderByAscending(IQueryable<T> query)
+        {
+            return query.OrderBy(Selector);
+        }
+
+        /// <summary>
+        /// Apply order to query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public IOrderedQueryable<T> ApplyOrderByDescending(IQueryable<T> query)
+        {
+            return query.OrderByDescending(Selector);
+        }
+
+        /// <summary>
+        /// Apply order to ordered query
+        /// </summary>
+        /// <param name="queryOrdered"></param>
+        /// <returns></returns>
+        public IOrderedQueryable<T> ApplyThenByAscending(IOrderedQueryable<T> queryOrdered)
+        {
+            return queryOrdered.ThenBy(Selector);
+        }
+
+        /// <summary>
+        /// Apply order to ordered query
+        /// </summary>
+        /// <param name="queryOrdered"></param>
+        /// <returns></returns>
+        public IOrderedQueryable<T> ApplyThenByDescending(IOrderedQueryable<T> queryOrdered)
+        {
+            return queryOrdered.ThenByDescending(Selector);
         }
     }
 }

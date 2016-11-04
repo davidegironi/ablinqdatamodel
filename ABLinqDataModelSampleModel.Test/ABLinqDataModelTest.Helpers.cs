@@ -1,6 +1,5 @@
-﻿using AB.Data.Model.Helpers;
+﻿using AB.LinqData.Model.Helpers;
 using AB.LinqDataModelSample.Model.Entity;
-using DG.Data.Model.Helpers;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;

@@ -37,8 +37,8 @@ namespace AB.LinqData.Model
         bool CanUpdate(T item);
         bool CanRemove(ref string[] errors, T item);
         bool CanRemove(T items);
-        IGenericLinqDataOrder<T> OrderBy(Expression<Func<T, object>> selector);
-        IGenericLinqDataOrder<T> OrderByDescending(Expression<Func<T, object>> selector);
+        IGenericLinqDataOrder<T> OrderBy<TKey>(Expression<Func<T, TKey>> selector);
+        IGenericLinqDataOrder<T> OrderByDescending<TKey>(Expression<Func<T, TKey>> selector);
         T FirstOrDefault(Expression<Func<T, bool>> predicate, IGenericLinqDataOrder<T> orderby);
         T FirstOrDefault(Expression<Func<T, bool>> predicate);
         T FirstOrDefault(IGenericLinqDataOrder<T> orderby);

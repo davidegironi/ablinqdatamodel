@@ -18,18 +18,18 @@ namespace AB.LinqData.Model
         /// OrderBy in ascending direction using a selector
         /// </summary>
         /// <returns></returns>
-        public IGenericLinqDataOrder<T> OrderBy(Expression<Func<T, object>> selector)
+        public IGenericLinqDataOrder<T> OrderBy<TKey>(Expression<Func<T, TKey>> selector)
         {
-            return new GenericLinqDataOrder<T>(this, selector, GenericLinqDataOrder<T>.Sort.Ascending);
+            return new GenericLinqDataOrder<T, TKey>(this, selector, true);
         }
 
         /// <summary>
         /// OrderBy in descending direction using a selector
         /// </summary>
         /// <returns></returns>
-        public IGenericLinqDataOrder<T> OrderByDescending(Expression<Func<T, object>> selector)
+        public IGenericLinqDataOrder<T> OrderByDescending<TKey>(Expression<Func<T, TKey>> selector)
         {
-            return new GenericLinqDataOrder<T>(this, selector, GenericLinqDataOrder<T>.Sort.Descending);
+            return new GenericLinqDataOrder<T, TKey>(this, selector, false);
         }
     }
 }

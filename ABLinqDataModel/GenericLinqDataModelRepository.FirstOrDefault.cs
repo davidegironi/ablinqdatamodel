@@ -35,27 +35,10 @@ namespace AB.LinqData.Model
 
                 if (orderby != null)
                 {
-                    //build the ordered query
-                    IOrderedQueryable<T> dbQueryOrderd = null;
-                    foreach (GenericLinqDataOrder<T> order in GenericLinqDataOrder<T>.ToArray((GenericLinqDataOrder<T>)orderby))
-                    {
-                        if (dbQueryOrderd == null)
-                        {
-                            if (order.Direction == GenericLinqDataOrder<T>.Sort.Ascending)
-                                dbQueryOrderd = dbQuery.OrderBy(order.Selector);
-                            else
-                                dbQueryOrderd = dbQuery.OrderByDescending(order.Selector);
-                        }
-                        else
-                        {
-                            if (order.Direction == GenericLinqDataOrder<T>.Sort.Ascending)
-                                dbQueryOrderd = dbQueryOrderd.ThenBy(order.Selector);
-                            else
-                                dbQueryOrderd = dbQueryOrderd.ThenByDescending(order.Selector);
-                        }
-                    }
+                    //apply order
+                    IOrderedQueryable<T> dbQueryOrdered = orderby.ApplyOrders(dbQuery);
 
-                    ret = dbQueryOrderd.FirstOrDefault();
+                    ret = dbQueryOrdered.FirstOrDefault();
                 }
                 else
                 {
