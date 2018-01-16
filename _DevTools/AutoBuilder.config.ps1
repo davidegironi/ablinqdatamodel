@@ -6,7 +6,7 @@ $solutionName = "ABLinqData"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "2"
+$versionRevision = "3"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -44,9 +44,6 @@ $builds = @(
 			},
 			@{
 				Name = "ABLinqDataModelSampleModel.Test";
-			},
-			@{
-				Name = "ABLinqDataModelSampleModel.TestConsole";
 			}
 		);
 		#files to include in the release binary package
