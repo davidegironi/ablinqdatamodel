@@ -41,9 +41,4 @@
       </PackagePath>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-  </ItemGroup>
 </Project>
