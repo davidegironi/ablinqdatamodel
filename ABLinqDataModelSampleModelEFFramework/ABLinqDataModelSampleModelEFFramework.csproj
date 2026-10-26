@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>AB.LinqDataModelSample.Model.Entity</RootNamespace>
+    <AssemblyName>ABLinqDataModelSampleModelEFFramework</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+  </ItemGroup>
+</Project>

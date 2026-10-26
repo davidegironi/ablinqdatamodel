@@ -23,15 +23,15 @@ No projects are explicitly excluded.
 
 | Package Name                               | Current Version | New Version                               | Description                                                       |
 |:-------------------------------------------|:---------------:|:------------------------------------------|:------------------------------------------------------------------|
-| EntityFramework                            |                 | 6.5.2 (net472)                             | EF6 version used by the ABUtils EF Framework model                |
-| Microsoft.EntityFrameworkCore.SqlServer    |                 | 5.0.0 (netcoreapp3.1); 8.0.32 (net8.0)    | SQL Server provider versions used by the ABUtils EF Core model    |
-| Microsoft.EntityFrameworkCore.Tools        |                 | 5.0.0 (netcoreapp3.1); 8.0.32 (net8.0)    | EF Core tooling versions used by the ABUtils EF Core model        |
-| Microsoft.NET.Test.Sdk                     | 16.0.1          | 17.12.0                                   | Test SDK version used by the ABUtils test project                 |
-| NUnit                                      | 3.13.1          | 3.14.0 (netcoreapp3.1); 4.3.2 (net472;net8.0) | NUnit versions used by the ABUtils test project               |
-| NUnit3TestAdapter                          | 3.17.0          | 4.5.0                                     | Test adapter version used by the ABUtils test project             |
-| MSTest.TestAdapter                         | 1.4.0           | 4.5.1                                     | Deprecated package; replace with recommended version              |
-| MSTest.TestFramework                       | 1.4.0           | 4.5.1                                     | Deprecated package; replace with recommended version              |
-| System.Configuration.ConfigurationManager  |                 | 6.0.0 (netcoreapp3.1); 8.0.0 (net8.0)     | Configuration package versions used by the ABUtils EF Core model  |
+| EntityFramework                           |                 | 6.5.2 (net472)                                 | EF6 version used by the ABUtils EF Framework model                |
+| Microsoft.EntityFrameworkCore.SqlServer   |                 | 5.0.0 (netcoreapp3.1); 8.0.32 (net8.0)        | SQL Server provider versions used by the ABUtils EF Core model    |
+| Microsoft.EntityFrameworkCore.Tools       |                 | 5.0.0 (netcoreapp3.1); 8.0.32 (net8.0)        | EF Core tooling versions used by the ABUtils EF Core model        |
+| Microsoft.NET.Test.Sdk                    | 16.0.1          | 17.12.0                                        | Test SDK version used by the ABUtils test project                 |
+| MSTest.TestAdapter                        | 1.4.0           | Removed                                       | Not used by the NUnit-based test sources                          |
+| MSTest.TestFramework                      | 1.4.0           | Removed                                       | Not used by the NUnit-based test sources                          |
+| NUnit                                     | 3.13.1          | 3.14.0 (netcoreapp3.1); 4.3.2 (net472;net8.0) | NUnit versions used by the ABUtils test project                   |
+| NUnit3TestAdapter                         | 3.17.0          | 4.5.0                                         | Test adapter version used by the ABUtils test project             |
+| System.Configuration.ConfigurationManager |                 | 6.0.0 (netcoreapp3.1); 8.0.0 (net8.0)         | Configuration package versions used by the ABUtils EF Core model  |
 
 ### Project upgrade details
 
@@ -65,11 +65,10 @@ Project properties changes:
 - Change target frameworks from `net472` to `net472;netcoreapp3.1;net8.0` so tests can exercise each corresponding sample-model implementation.
 
 NuGet packages changes:
-- Update `MSTest.TestAdapter` from `1.4.0` to `4.5.1` (deprecated package recommendation).
-- Update `MSTest.TestFramework` from `1.4.0` to `4.5.1` (deprecated package recommendation).
+- Remove unused MSTest package references because the test sources use NUnit only.
 - Update `NUnit`, `NUnit3TestAdapter`, and `Microsoft.NET.Test.Sdk` to the framework-conditioned versions listed in the aggregate package table, matching the ABUtils test layout.
 
 Other changes:
 - Use conditional project references to select `ABLinqDataModelSampleModelEFFramework` for `net472` and `ABLinqDataModelSampleModelEFCore` for `netcoreapp3.1` and `net8.0`, as in `ABUtilsEntityFramework.Test`.
 - Keep the `ABLinqDataModel` project reference conditional to `net472` because it uses LINQ-to-SQL; the EF Core tests must exercise the EF Core sample-model project directly.
-- Adapt tests to validate each target-framework-specific model implementation while preserving existing NUnit/MSTest test behavior where applicable.
+- Adapt tests to validate each target-framework-specific model implementation using NUnit; MSTest packages are removed because no MSTest source usage was found.
