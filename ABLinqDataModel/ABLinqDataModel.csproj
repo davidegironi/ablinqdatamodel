@@ -1,77 +1,49 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{2D79A269-24FF-4692-94BE-D71CB2709F55}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net452</TargetFrameworks>
     <RootNamespace>AB.LinqData.Model</RootNamespace>
-    <AssemblyName>ABLinqDataModel</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.2.30307.0</Version>
+    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
+    <FileVersion>1.2.30307.0</FileVersion>
+    <PackageVersion>1.2.30307.0</PackageVersion>
+    <AssemblyTitle>ABLinqDataModel</AssemblyTitle>
+    <Title>LINQ Data Model</Title>
+    <Product>LINQ Data Model</Product>
+    <Description>Generic data access layer for LINQ</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/ablinqdata</RepositoryUrl>
+    <PackageId>AvioBrain.LinqDataModel</PackageId>
+    <PackageTags>data, linq datamodel, generic model</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/ablinqdata</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_dmllib.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_dmllib.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="System.Data.Linq" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="GenericLinqDataModel.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Order.cs" />
-    <Compile Include="GenericLinqDataModelRepository.CanRemove.cs" />
-    <Compile Include="GenericLinqDataModelRepository.CanUpdate.cs" />
-    <Compile Include="GenericLinqDataModelRepository.CanAdd.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Remove.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Update.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Add.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Max.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Min.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Average.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Sum.cs" />
-    <Compile Include="GenericLinqDataModelRepository.LongCount.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Count.cs" />
-    <Compile Include="GenericLinqDataModelRepository.Any.cs" />
-    <Compile Include="GenericLinqDataModelRepository.FirstOrDefault.cs" />
-    <Compile Include="GenericLinqDataModelRepository.List.cs" />
-    <Compile Include="GenericLinqDataModelRepository.cs" />
-    <Compile Include="Helpers\ABLinqPredicateBuilder.cs" />
-    <Compile Include="Helpers\ABLinqDataTableUtils.cs" />
-    <Compile Include="IGenericLinqDataOrder.cs" />
-    <Compile Include="GenericLinqDataOrder.cs" />
-    <Compile Include="IGenericLinqDataModelRepository.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>
