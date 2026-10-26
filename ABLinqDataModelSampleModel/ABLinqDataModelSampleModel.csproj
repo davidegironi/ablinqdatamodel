@@ -25,11 +25,6 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-  </ItemGroup>
-  <ItemGroup>
     <Compile Update="Entity\DataClasses_ablinqdatamodeltest.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
