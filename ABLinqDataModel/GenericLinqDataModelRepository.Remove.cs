@@ -7,6 +7,11 @@
 
 using System;
 using System.Linq;
+#if NET472
+using System.Data.Linq;
+#else
+using LinqToDB;
+#endif
 
 namespace AB.LinqData.Model
 {
