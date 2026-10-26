@@ -6,7 +6,6 @@
 #endregion
 
 using System;
-using System.Data.Linq;
 using System.Linq;
 
 namespace AB.LinqData.Model
