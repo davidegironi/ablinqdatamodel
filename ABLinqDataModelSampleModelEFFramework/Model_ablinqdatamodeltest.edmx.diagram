@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Diagrams>
+      <Diagram DiagramId="da4a7659cc274316a4fb2f1e95c6b1a2" Name="Diagram1">
+        <EntityTypeShape EntityType="tst_ablinqdatamodeltestModel.blog" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="tst_ablinqdatamodeltestModel.post" Width="1.5" PointX="3.5" PointY="1.5" IsExpanded="true" />
+        <AssociationConnector Association="tst_ablinqdatamodeltestModel.blog_post" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

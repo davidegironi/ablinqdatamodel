@@ -1,41 +1,63 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
-    <RootNamespace>AB.LinqDataModelSample.Model</RootNamespace>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AB.LinqDataModelSample.Model.Entity</RootNamespace>
     <AssemblyName>ABLinqDataModelSampleModelEFFramework</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="Microsoft.CSharp" />
-    <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Model_ablinqdatamodeltest.designer.cs">
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model_ablinqdatamodeltest.Designer.cs">
+      <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Model_ablinqdatamodeltest.dbml</DependentUpon>
+      <DependentUpon>Model_ablinqdatamodeltest.edmx</DependentUpon>
     </Compile>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-    <None Update="Model_ablinqdatamodeltest.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Model_ablinqdatamodeltest.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Update="Model_ablinqdatamodeltest.dbml.layout">
-      <DependentUpon>Model_ablinqdatamodeltest.dbml</DependentUpon>
-    </None>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Model_ablinqdatamodeltest.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model_ablinqdatamodeltest.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model_ablinqdatamodeltest.edmx.diagram">
+      <DependentUpon>Model_ablinqdatamodeltest.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Service Include="{3259aa49-8aa1-44d3-9025-a0b520596a8c}" />
+    <Folder Include="Properties\" />
   </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

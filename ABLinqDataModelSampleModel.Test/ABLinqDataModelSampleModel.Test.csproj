@@ -4,12 +4,13 @@
     <RootNamespace>AB.LinqDataModelSample.Model.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <IsTestProject>true</IsTestProject>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
+    <Version>1.2.32227.1</Version>
+    <AssemblyVersion>1.2.32227.1</AssemblyVersion>
+    <FileVersion>1.2.32227.1</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="NUnit" Version="4.3.2" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
     <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
     <ProjectReference Include="..\ABLinqDataModelSampleModel\ABLinqDataModelSampleModel.csproj" />
     <ProjectReference Include="..\ABLinqDataModelSampleModelEFFramework\ABLinqDataModelSampleModelEFFramework.csproj" />
