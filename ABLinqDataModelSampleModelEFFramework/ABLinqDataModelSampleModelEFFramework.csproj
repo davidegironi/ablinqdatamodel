@@ -1,10 +1,38 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <RootNamespace>AB.LinqDataModelSample.Model.Entity</RootNamespace>
+    <RootNamespace>AB.LinqDataModelSample.Model</RootNamespace>
     <AssemblyName>ABLinqDataModelSampleModelEFFramework</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="Microsoft.CSharp" />
+    <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Entity\DataClasses_ablinqdatamodeltest.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <None Update="Entity\DataClasses_ablinqdatamodeltest.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DataClasses_ablinqdatamodeltest.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Entity\DataClasses_ablinqdatamodeltest.dbml.layout">
+      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
+    </None>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 </Project>

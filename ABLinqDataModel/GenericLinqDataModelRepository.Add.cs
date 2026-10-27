@@ -6,7 +6,11 @@
 #endregion
 
 using System;
+#if NETFRAMEWORK
 using System.Data.Linq;
+#else
+using DataContext = Microsoft.EntityFrameworkCore.DbContext;
+#endif
 
 namespace AB.LinqData.Model
 {

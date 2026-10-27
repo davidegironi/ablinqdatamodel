@@ -1,6 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
-    <TargetFrameworks>net472</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.LinqDataModelSample.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.2.30307.0</Version>
@@ -25,11 +25,6 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <Compile Update="Entity\DataClasses_ablinqdatamodeltest.designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
-    </Compile>
     <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -37,22 +32,21 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
+    <Compile Remove="Properties\Settings.Designer.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Entity\DataClasses_ablinqdatamodeltest.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>DataClasses_ablinqdatamodeltest.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
+    <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <ProjectReference Include="..\ABLinqDataModelSampleModelEFFramework\ABLinqDataModelSampleModelEFFramework.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net8.0'">
+    <ProjectReference Include="..\ABLinqDataModelSampleModelEFCore\ABLinqDataModelSampleModelEFCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Entity\DataClasses_ablinqdatamodeltest.dbml.layout">
-      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
     </None>
   </ItemGroup>
 </Project>

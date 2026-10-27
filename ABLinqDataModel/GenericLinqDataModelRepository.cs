@@ -6,6 +6,10 @@
 #endregion
 
 using System;
+#if !NETFRAMEWORK
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+#endif
 
 namespace AB.LinqData.Model
 {
@@ -90,8 +94,81 @@ namespace AB.LinqData.Model
                             s += "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
                         }
                     }
+
                 }
             }
         }
     }
+
+#if !NETFRAMEWORK
+    internal static class GenericLinqDataRepositoryEfCoreExtensions
+    {
+        /// <summary>
+        /// Gets the entity set for the specified context
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public static DbSet<T> GetTable<T>(this DbContext context)
+            where T : class
+        {
+            return context.Set<T>();
+        }
+
+        /// <summary>
+        /// Marks an entity for insertion when changes are submitted
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="table"></param>
+        /// <param name="item"></param>
+        public static void InsertOnSubmit<T>(this DbSet<T> table, T item)
+            where T : class
+        {
+            table.Add(item);
+        }
+
+        /// <summary>
+        /// Marks an entity for deletion when changes are submitted
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="table"></param>
+        /// <param name="item"></param>
+        public static void DeleteOnSubmit<T>(this DbSet<T> table, T item)
+            where T : class
+        {
+            table.Remove(item);
+        }
+
+        /// <summary>
+        /// Attaches an entity and sets its original values for change tracking
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="table"></param>
+        /// <param name="item"></param>
+        /// <param name="original"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        public static EntityEntry<T> Attach<T>(this DbSet<T> table, T item, T original)
+            where T : class
+        {
+            if (original == null)
+            {
+                throw new InvalidOperationException("The entity to update could not be found.");
+            }
+
+            var entry = table.Attach(item);
+            entry.OriginalValues.SetValues(original);
+            return entry;
+        }
+
+        /// <summary>
+        /// Persists pending changes in the EF Core context
+        /// </summary>
+        /// <param name="context"></param>
+        public static void SubmitChanges(this DbContext context)
+        {
+            context.SaveChanges();
+        }
+    }
+#endif
 }
