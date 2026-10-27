@@ -23,7 +23,7 @@ namespace AB.LinqDataModelSample.Model.Entity
 	
 	
 	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="tst_ablinqdatamodeltest")]
-	public partial class DataClasses_ablinqdatamodeltestDataContext : System.Data.Linq.DataContext
+	public partial class tst_ablinqdatamodeltestEntitiesContext : System.Data.Linq.DataContext
 	{
 		
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
@@ -38,31 +38,31 @@ namespace AB.LinqDataModelSample.Model.Entity
     partial void Deletepost(post instance);
     #endregion
 		
-		public DataClasses_ablinqdatamodeltestDataContext() : 
+		public tst_ablinqdatamodeltestEntitiesContext() : 
 				base(global::AB.LinqDataModelSample.Model.Properties.Settings.Default.tst_ablinqdatamodeltestConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataClasses_ablinqdatamodeltestDataContext(string connection) : 
+		public tst_ablinqdatamodeltestEntitiesContext(string connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataClasses_ablinqdatamodeltestDataContext(System.Data.IDbConnection connection) : 
+		public tst_ablinqdatamodeltestEntitiesContext(System.Data.IDbConnection connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataClasses_ablinqdatamodeltestDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public tst_ablinqdatamodeltestEntitiesContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataClasses_ablinqdatamodeltestDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public tst_ablinqdatamodeltestEntitiesContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();

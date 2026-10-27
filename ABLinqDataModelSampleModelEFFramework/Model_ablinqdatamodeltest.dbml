@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="tst_ablinqdatamodeltest" Class="DataClasses_ablinqdatamodeltestDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="tst_ablinqdatamodeltest" Class="tst_ablinqdatamodeltestEntitiesContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.244;Initial Catalog=tst_ablinqdatamodeltest;Persist Security Info=True;User ID=sa" SettingsObjectName="AB.LinqDataModelSample.Model.Properties.Settings" SettingsPropertyName="tst_ablinqdatamodeltestConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.blogs" Member="blogs">
     <Type Name="blog">

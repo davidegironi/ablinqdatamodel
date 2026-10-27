@@ -1,6 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+
+#nullable disable
+
 namespace AB.LinqDataModelSample.Model.Entity
 {
-    public class post
+    public partial class post
     {
         public int posts_id { get; set; }
         public int blogs_id { get; set; }
@@ -8,6 +13,7 @@ namespace AB.LinqDataModelSample.Model.Entity
         public string posts_text { get; set; }
         public string posts_username { get; set; }
         public string posts_email { get; set; }
-        public virtual blog blog { get; set; }
+
+        public virtual blog blogs { get; set; }
     }
 }

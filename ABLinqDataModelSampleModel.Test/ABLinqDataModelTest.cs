@@ -11,7 +11,7 @@ namespace AB.LinqDataModelSample.Model.Test
         [SetUp]
         public void ClearData()
         {
-            using (var context = new DataClasses_ablinqdatamodeltestDataContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
+            using (var context = new tst_ablinqdatamodeltestEntitiesContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
             {
 #if NETFRAMEWORK
                 context.posts.DeleteAllOnSubmit(context.posts.ToList());
@@ -37,7 +37,7 @@ namespace AB.LinqDataModelSample.Model.Test
         [Test]
         public void CanCreateReadUpdateAndDeleteBlogPost()
         {
-            using (var context = new DataClasses_ablinqdatamodeltestDataContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
+            using (var context = new tst_ablinqdatamodeltestEntitiesContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
             {
                 var blog = new blog
                 {

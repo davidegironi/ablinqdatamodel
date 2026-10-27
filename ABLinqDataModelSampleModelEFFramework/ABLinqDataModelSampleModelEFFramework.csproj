@@ -12,27 +12,30 @@
     <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Entity\DataClasses_ablinqdatamodeltest.designer.cs">
-      <AutoGen>True</AutoGen>
+    <Compile Update="Model_ablinqdatamodeltest.designer.cs">
       <DesignTime>True</DesignTime>
-      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Model_ablinqdatamodeltest.dbml</DependentUpon>
     </Compile>
     <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <None Update="Entity\DataClasses_ablinqdatamodeltest.dbml">
+    <None Update="Model_ablinqdatamodeltest.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>DataClasses_ablinqdatamodeltest.designer.cs</LastGenOutput>
+      <LastGenOutput>Model_ablinqdatamodeltest.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Update="Entity\DataClasses_ablinqdatamodeltest.dbml.layout">
-      <DependentUpon>DataClasses_ablinqdatamodeltest.dbml</DependentUpon>
+    <None Update="Model_ablinqdatamodeltest.dbml.layout">
+      <DependentUpon>Model_ablinqdatamodeltest.dbml</DependentUpon>
     </None>
     <None Update="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259aa49-8aa1-44d3-9025-a0b520596a8c}" />
   </ItemGroup>
 </Project>

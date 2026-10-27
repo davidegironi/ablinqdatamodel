@@ -1,21 +1,21 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="DataClasses_ablinqdatamodeltest">
-  <DataContextMoniker Name="/DataClasses_ablinqdatamodeltestDataContext" />
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="Model_ablinqdatamodeltest">
+  <DataContextMoniker Name="/tst_ablinqdatamodeltestEntitiesContext" />
   <nestedChildShapes>
     <classShape Id="8d327a1b-a6d8-4420-8cf1-ad70ddeab0cd" absoluteBounds="0.875, 0.75, 2, 1.3862939453125">
-      <DataClassMoniker Name="/DataClasses_ablinqdatamodeltestDataContext/blog" />
+      <DataClassMoniker Name="/tst_ablinqdatamodeltestEntitiesContext/blog" />
       <nestedChildShapes>
         <elementListCompartment Id="f6aeb029-eb41-4a65-a277-a18f40260a61" absoluteBounds="0.89, 1.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
     <classShape Id="d3ee4014-dc84-4c85-9999-5a7f20fd374c" absoluteBounds="3.625, 1.5, 2, 1.9631982421875">
-      <DataClassMoniker Name="/DataClasses_ablinqdatamodeltestDataContext/post" />
+      <DataClassMoniker Name="/tst_ablinqdatamodeltestEntitiesContext/post" />
       <nestedChildShapes>
         <elementListCompartment Id="5b5f0bb2-0ad8-4ca9-ae0d-57fe7ac1a66a" absoluteBounds="3.64, 1.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
     <associationConnector edgePoints="[(2.875 : 1.81814697265625); (3.625 : 1.81814697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/DataClasses_ablinqdatamodeltestDataContext/blog/blog_post" />
+      <AssociationMoniker Name="/tst_ablinqdatamodeltestEntitiesContext/blog/blog_post" />
       <nodes>
         <classShapeMoniker Id="8d327a1b-a6d8-4420-8cf1-ad70ddeab0cd" />
         <classShapeMoniker Id="d3ee4014-dc84-4c85-9999-5a7f20fd374c" />

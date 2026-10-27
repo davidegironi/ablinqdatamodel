@@ -7,15 +7,15 @@ call config.update-dbmodel-secret.bat
 rem Configuration string
 set CONFIGSTRING=%CONFIGSTRINGSECRET%
 rem Project path
-set PROJECT=..\ABUtilsEntityFrameworkSampleModelEFCore.csproj
+set PROJECT=..\ABLinqDataModelSampleModelEFCore.csproj
 rem Set the database name
-set DATABASE=tst_abutilstestEntities
+set DATABASE=tst_ablinqdatamodeltestEntities
 rem Set the context name
 set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section
 set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters
-set SCAFFOLDPARAMS=--no-pluralize --use-database-names
+set SCAFFOLDPARAMS=--use-database-names
 
 rem SED executable path
 set SEDBIN=Sed\sed.exe
