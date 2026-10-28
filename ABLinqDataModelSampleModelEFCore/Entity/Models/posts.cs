@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace AB.LinqDataModelSample.Model.Entity
+namespace AB.LinqDataModelSample.Model.Entity.Models
 {
-    public partial class post
+    public partial class posts
     {
         public int posts_id { get; set; }
         public int blogs_id { get; set; }
@@ -14,6 +14,6 @@ namespace AB.LinqDataModelSample.Model.Entity
         public string posts_username { get; set; }
         public string posts_email { get; set; }
 
-        public virtual blog blogs { get; set; }
+        public virtual blogs blogs { get; set; }
     }
 }

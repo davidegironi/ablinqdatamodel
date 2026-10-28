@@ -40,10 +40,26 @@
     <PackageReference Include="EntityFramework" Version="6.5.2" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="blogs.cs">
+      <DependentUpon>Model_ablinqdatamodeltest.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model_ablinqdatamodeltest.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_ablinqdatamodeltest.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model_ablinqdatamodeltest.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_ablinqdatamodeltest.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model_ablinqdatamodeltest.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Model_ablinqdatamodeltest.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="posts.cs">
+      <DependentUpon>Model_ablinqdatamodeltest.tt</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -58,6 +74,21 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Model_ablinqdatamodeltest.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model_ablinqdatamodeltest.Context.cs</LastGenOutput>
+      <DependentUpon>Model_ablinqdatamodeltest.edmx</DependentUpon>
+    </Content>
+    <Content Include="Model_ablinqdatamodeltest.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model_ablinqdatamodeltest.cs</LastGenOutput>
+      <DependentUpon>Model_ablinqdatamodeltest.edmx</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,93 +1,10 @@
-using System.Collections.Generic;
-using System.Data.Entity.Core.EntityClient;
-using System.Data.Entity.Core.Objects;
+﻿// T4 code generation is enabled for model 'D:\Projects AvioBrain\Software\VSSDK\ABLinqData\ABLinqData\ABLinqDataModelSampleModelEFFramework\Model_ablinqdatamodeltest.edmx'. 
+// To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
+// property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
+// is open in the designer.
 
-namespace AB.LinqDataModelSample.Model.Entity
-{
-    public partial class tst_ablinqdatamodeltestEntitiesContext : ObjectContext
-    {
-        public tst_ablinqdatamodeltestEntitiesContext(string connectionString)
-            : base(CreateEntityConnection(connectionString), "tst_ablinqdatamodeltestEntities")
-        {
-            ContextOptions.LazyLoadingEnabled = true;
-        }
-
-        public ObjectSet<blog> blogs => CreateObjectSet<blog>("blogs");
-
-        public ObjectSet<post> posts => CreateObjectSet<post>("posts");
-
-        public void SubmitChanges()
-        {
-            SaveChanges();
-        }
-
-        private static EntityConnection CreateEntityConnection(string connectionString)
-        {
-            var entityConnectionString = new EntityConnectionStringBuilder
-            {
-                Metadata = "res://*/Model_ablinqdatamodeltest.csdl|res://*/Model_ablinqdatamodeltest.ssdl|res://*/Model_ablinqdatamodeltest.msl",
-                Provider = "System.Data.SqlClient",
-                ProviderConnectionString = connectionString
-            };
-
-            return new EntityConnection(entityConnectionString.ConnectionString);
-        }
-    }
-
-    public partial class blog
-    {
-        public blog()
-        {
-            posts = new HashSet<post>();
-        }
-
-        public int blogs_id { get; set; }
-
-        public string blogs_title { get; set; }
-
-        public string blogs_description { get; set; }
-
-        public virtual ICollection<post> posts { get; set; }
-    }
-
-    public partial class post
-    {
-        public int posts_id { get; set; }
-
-        public int blogs_id { get; set; }
-
-        public string posts_title { get; set; }
-
-        public string posts_text { get; set; }
-
-        public string posts_username { get; set; }
-
-        public string posts_email { get; set; }
-
-        public virtual blog blog { get; set; }
-    }
-
-    public static class EntityModelLinqExtensions
-    {
-        public static void InsertOnSubmit<TEntity>(this ObjectSet<TEntity> entities, TEntity entity)
-            where TEntity : class
-        {
-            entities.AddObject(entity);
-        }
-
-        public static void DeleteOnSubmit<TEntity>(this ObjectSet<TEntity> entities, TEntity entity)
-            where TEntity : class
-        {
-            entities.DeleteObject(entity);
-        }
-
-        public static void DeleteAllOnSubmit<TEntity>(this ObjectSet<TEntity> entities, IEnumerable<TEntity> items)
-            where TEntity : class
-        {
-            foreach (var item in items)
-            {
-                entities.DeleteObject(item);
-            }
-        }
-    }
-}
+// If no context and entity classes have been generated, it may be because you created an empty model but
+// have not yet chosen which version of Entity Framework to use. To generate a context class and entity
+// classes for your model, open the model in the designer, right-click on the designer surface, and
+// select 'Update Model from Database...', 'Generate Database from Model...', or 'Add Code Generation
+// Item...'.

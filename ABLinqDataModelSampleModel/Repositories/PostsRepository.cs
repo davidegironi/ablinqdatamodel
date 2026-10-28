@@ -1,15 +1,19 @@
 ﻿using AB.LinqData.Model;
-using AB.LinqDataModelSample.Model.Entity;
 using System.Linq;
 using System.Text.RegularExpressions;
+#if NETFRAMEWORK
+using AB.LinqDataModelSample.Model.Entity;
+#else
+using AB.LinqDataModelSample.Model.Entity.Models;
+#endif
 
 namespace AB.LinqDataModelSample.Model.Repositories
 {
-    public class PostsRepository : GenericLinqDataRepository<post, ABLinqDataModelSampleModel>
+    public class PostsRepository : GenericLinqDataRepository<posts, ABLinqDataModelSampleModel>
     {
         public PostsRepository() : base() { }
 
-        public override bool CanAdd(ref string[] errors, post item)
+        public override bool CanAdd(ref string[] errors, posts item)
         {
             errors = new string[] { };
 

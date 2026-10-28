@@ -1,27 +1,39 @@
-﻿using AB.LinqDataModelSample.Model.Entity;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using System.Configuration;
 using System.Linq;
+#if !NETFRAMEWORK
+using Microsoft.EntityFrameworkCore;
+#endif
+#if NETFRAMEWORK
+using AB.LinqDataModelSample.Model.Entity;
+#else
+using AB.LinqDataModelSample.Model.Entity.Context;
+using AB.LinqDataModelSample.Model.Entity.Models;
+#endif
 
 namespace AB.LinqDataModelSample.Model.Test
 {
     [TestFixture]
     public class ABLinqDataModelTest
     {
+        private static tst_ablinqdatamodeltestContext CreateContext()
+        {
+#if NETFRAMEWORK
+            return new tst_ablinqdatamodeltestContext();
+#else
+            var options = new DbContextOptionsBuilder<tst_ablinqdatamodeltestContext>().UseSqlServer(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]).Options;
+            return new tst_ablinqdatamodeltestContext(options);
+#endif
+        }
+
         [SetUp]
         public void ClearData()
         {
-            using (var context = new tst_ablinqdatamodeltestEntitiesContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
+            using (var context = CreateContext())
             {
-#if NETFRAMEWORK
-                context.posts.DeleteAllOnSubmit(context.posts.ToList());
-                context.blogs.DeleteAllOnSubmit(context.blogs.ToList());
-                context.SubmitChanges();
-#else
                 context.posts.RemoveRange(context.posts.ToList());
                 context.blogs.RemoveRange(context.blogs.ToList());
                 context.SaveChanges();
-#endif
             }
         }
 
@@ -37,22 +49,17 @@ namespace AB.LinqDataModelSample.Model.Test
         [Test]
         public void CanCreateReadUpdateAndDeleteBlogPost()
         {
-            using (var context = new tst_ablinqdatamodeltestEntitiesContext(ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]))
+            using (var context = CreateContext())
             {
-                var blog = new blog
+                var blog = new blogs
                 {
                     blogs_title = "Blog1",
                     blogs_description = "test description"
                 };
-#if NETFRAMEWORK
-                context.blogs.InsertOnSubmit(blog);
-                context.SubmitChanges();
-#else
                 context.blogs.Add(blog);
                 context.SaveChanges();
-#endif
 
-                var post = new post
+                var post = new posts
                 {
                     blogs_id = blog.blogs_id,
                     posts_title = "Post1",
@@ -60,32 +67,18 @@ namespace AB.LinqDataModelSample.Model.Test
                     posts_username = "username",
                     posts_email = "username@email.com"
                 };
-#if NETFRAMEWORK
-                context.posts.InsertOnSubmit(post);
-                context.SubmitChanges();
-#else
                 context.posts.Add(post);
                 context.SaveChanges();
-#endif
 
                 Assert.That(context.blogs.Count(), Is.EqualTo(1));
                 Assert.That(context.posts.Single().posts_title, Is.EqualTo("Post1"));
 
                 post.posts_title = "Post2";
-#if NETFRAMEWORK
-                context.SubmitChanges();
-#else
                 context.SaveChanges();
-#endif
                 Assert.That(context.posts.Single().posts_title, Is.EqualTo("Post2"));
 
-#if NETFRAMEWORK
-                context.posts.DeleteOnSubmit(post);
-                context.SubmitChanges();
-#else
                 context.posts.Remove(post);
                 context.SaveChanges();
-#endif
                 Assert.That(context.posts.Count(), Is.EqualTo(0));
             }
         }

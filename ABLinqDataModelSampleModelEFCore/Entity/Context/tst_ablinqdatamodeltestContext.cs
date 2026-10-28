@@ -1,36 +1,28 @@
-﻿using System;
+﻿using AB.LinqDataModelSample.Model.Entity.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
-namespace AB.LinqDataModelSample.Model.Entity
+namespace AB.LinqDataModelSample.Model.Entity.Context
 {
-    public partial class tst_ablinqdatamodeltestEntitiesContext : DbContext
+    public partial class tst_ablinqdatamodeltestContext : DbContext
     {
-        private readonly string _connectionString;
-
-        public tst_ablinqdatamodeltestEntitiesContext()
+        public tst_ablinqdatamodeltestContext()
         {
         }
 
-        public tst_ablinqdatamodeltestEntitiesContext(string connectionString)
-        {
-            _connectionString = connectionString;
-        }
-
-        public tst_ablinqdatamodeltestEntitiesContext(DbContextOptions<tst_ablinqdatamodeltestEntitiesContext> options)
+        public tst_ablinqdatamodeltestContext(DbContextOptions<tst_ablinqdatamodeltestContext> options)
             : base(options)
         {
         }
 
-        public virtual DbSet<blog> blogs { get; set; }
-        public virtual DbSet<post> posts { get; set; }
+        public virtual DbSet<blogs> blogs { get; set; }
+        public virtual DbSet<posts> posts { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)        {            if (!optionsBuilder.IsConfigured)            {                optionsBuilder.UseSqlServer(_connectionString ?? System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestEntitiesConnectionString"]);            }        }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { if (optionsBuilder.IsConfigured == false) optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestEntitiesConnectionString"]); }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<blog>(entity =>
+            modelBuilder.Entity<blogs>(entity =>
             {
                 entity.HasKey(e => e.blogs_id);
 
@@ -47,7 +39,7 @@ namespace AB.LinqDataModelSample.Model.Entity
                     .IsUnicode(false);
             });
 
-            modelBuilder.Entity<post>(entity =>
+            modelBuilder.Entity<posts>(entity =>
             {
                 entity.HasKey(e => e.posts_id);
 

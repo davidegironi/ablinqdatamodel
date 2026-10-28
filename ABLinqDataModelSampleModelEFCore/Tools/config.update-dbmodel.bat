@@ -9,13 +9,13 @@ set CONFIGSTRING=%CONFIGSTRINGSECRET%
 rem Project path
 set PROJECT=..\ABLinqDataModelSampleModelEFCore.csproj
 rem Set the database name
-set DATABASE=tst_ablinqdatamodeltestEntities
+set DATABASE=tst_ablinqdatamodeltest
 rem Set the context name
 set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section
 set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters
-set SCAFFOLDPARAMS=--use-database-names
+set SCAFFOLDPARAMS=--no-pluralize --use-database-names
 
 rem SED executable path
 set SEDBIN=Sed\sed.exe

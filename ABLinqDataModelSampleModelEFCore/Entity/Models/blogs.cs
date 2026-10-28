@@ -3,19 +3,19 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace AB.LinqDataModelSample.Model.Entity
+namespace AB.LinqDataModelSample.Model.Entity.Models
 {
-    public partial class blog
+    public partial class blogs
     {
-        public blog()
+        public blogs()
         {
-            posts = new HashSet<post>();
+            posts = new HashSet<posts>();
         }
 
         public int blogs_id { get; set; }
         public string blogs_title { get; set; }
         public string blogs_description { get; set; }
 
-        public virtual ICollection<post> posts { get; set; }
+        public virtual ICollection<posts> posts { get; set; }
     }
 }
