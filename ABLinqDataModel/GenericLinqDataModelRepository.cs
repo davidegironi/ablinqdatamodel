@@ -6,8 +6,12 @@
 #endregion
 
 using System;
-#if !NETFRAMEWORK
+#if NETFRAMEWORK
+using System.Data.Entity;
+#else
 using Microsoft.EntityFrameworkCore;
+#endif
+#if !NETFRAMEWORK
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 #endif
 
@@ -100,8 +104,7 @@ namespace AB.LinqData.Model
         }
     }
 
-#if !NETFRAMEWORK
-    internal static class GenericLinqDataRepositoryEfCoreExtensions
+    internal static class GenericLinqDataRepositoryEFExtensions
     {
         /// <summary>
         /// Gets the entity set for the specified context
@@ -139,6 +142,7 @@ namespace AB.LinqData.Model
             table.Remove(item);
         }
 
+#if !NETFRAMEWORK
         /// <summary>
         /// Attaches an entity and sets its original values for change tracking
         /// </summary>
@@ -160,9 +164,10 @@ namespace AB.LinqData.Model
             entry.OriginalValues.SetValues(original);
             return entry;
         }
+#endif
 
         /// <summary>
-        /// Persists pending changes in the EF Core context
+        /// Persists pending changes in the context
         /// </summary>
         /// <param name="context"></param>
         public static void SubmitChanges(this DbContext context)
@@ -170,5 +175,4 @@ namespace AB.LinqData.Model
             context.SaveChanges();
         }
     }
-#endif
 }

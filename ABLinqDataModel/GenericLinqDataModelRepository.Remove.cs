@@ -7,7 +7,7 @@
 
 using System;
 #if NETFRAMEWORK
-using System.Data.Linq;
+using DataContext = System.Data.Entity.DbContext;
 #else
 using DataContext = Microsoft.EntityFrameworkCore.DbContext;
 #endif
@@ -26,12 +26,20 @@ namespace AB.LinqData.Model
         public virtual void Remove(T item)
         {
             //remove items
+#if NETFRAMEWORK
             using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
             {
-                var oldItem = context.GetTable<T>().Where(s => s == item).SingleOrDefault(); //find previous item
+                context.Entry(item).State = System.Data.Entity.EntityState.Deleted;
+                context.SubmitChanges();
+            }
+#else
+            using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
+            {
+                var oldItem = context.GetTable<T>().Where(s => s == item).SingleOrDefault();
                 context.GetTable<T>().DeleteOnSubmit(oldItem);
                 context.SubmitChanges();
             }
+#endif
         }
 
         /// <summary>

@@ -25,7 +25,7 @@
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
-    <Reference Include="System.Data.Linq" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>

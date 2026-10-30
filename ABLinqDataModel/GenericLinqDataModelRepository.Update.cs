@@ -7,7 +7,7 @@
 
 using System;
 #if NETFRAMEWORK
-using System.Data.Linq;
+using DataContext = System.Data.Entity.DbContext;
 #else
 using DataContext = Microsoft.EntityFrameworkCore.DbContext;
 #endif
@@ -26,16 +26,24 @@ namespace AB.LinqData.Model
         public virtual void Update(T item)
         {
             //update item
+#if NETFRAMEWORK
             using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
             {
-                var oldItem = context.GetTable<T>().Where(s => s == item).SingleOrDefault(); //find previous item
+                context.Entry(item).State = System.Data.Entity.EntityState.Modified;
+                context.SubmitChanges();
+            }
+#else
+            using (var context = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
+            {
+                var oldItem = context.GetTable<T>().Where(s => s == item).SingleOrDefault();
                 using (var context2 = (DataContext)Activator.CreateInstance(ContextType, ContextParameters))
                 {
-                    item.GetType().GetConstructor(Type.EmptyTypes).Invoke(item, null); //detach item
+                    item.GetType().GetConstructor(Type.EmptyTypes).Invoke(item, null);
                     context2.GetTable<T>().Attach(item, oldItem);
                     context2.SubmitChanges();
                 }
             }
+#endif
 
         }
 

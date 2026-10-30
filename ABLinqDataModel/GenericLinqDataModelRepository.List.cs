@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 #if NETFRAMEWORK
-using System.Data.Linq;
+using DataContext = System.Data.Entity.DbContext;
 #else
 using DataContext = Microsoft.EntityFrameworkCore.DbContext;
 #endif
