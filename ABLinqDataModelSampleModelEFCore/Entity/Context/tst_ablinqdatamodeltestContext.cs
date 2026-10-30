@@ -1,4 +1,4 @@
-﻿using AB.LinqDataModelSample.Model.Entity.Models;
+using AB.LinqDataModelSample.Model.Entity.Models;
 using Microsoft.EntityFrameworkCore;
 
 #nullable disable
@@ -19,14 +19,29 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
         public virtual DbSet<blogs> blogs { get; set; }
         public virtual DbSet<posts> posts { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { if (optionsBuilder.IsConfigured == false) optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestEntitiesConnectionString"]); }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                var x = System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"];
+
+                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"]);
+            }
+        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<blogs>(entity =>
             {
                 entity.HasKey(e => e.blogs_id);
 
-                entity.HasIndex(e => e.blogs_title, "IX_blogs_title")
+                entity.HasIndex(e => e.blogs_title)
+#if NETFRAMEWORK
+                    .HasName("IX_blogs_title")
+#else
+                    .HasDatabaseName("IX_blogs_title")
+#endif
+
                     .IsUnique();
 
                 entity.Property(e => e.blogs_description)
@@ -43,7 +58,13 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
             {
                 entity.HasKey(e => e.posts_id);
 
-                entity.HasIndex(e => e.posts_id, "IX_posts_title")
+                entity.HasIndex(e => e.posts_id)
+#if NETFRAMEWORK
+                    .HasName("IX_posts_title")
+#else
+                    .HasDatabaseName("IX_posts_title")
+#endif
+
                     .IsUnique();
 
                 entity.Property(e => e.posts_email)

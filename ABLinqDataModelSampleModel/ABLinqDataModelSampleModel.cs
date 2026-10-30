@@ -18,11 +18,10 @@ namespace AB.LinqDataModelSample.Model
         /// <summary>
         /// Initialize the model
         /// </summary>
-        /// <param name="connectionString"></param>
-        public ABLinqDataModelSampleModel(string connectionString)
+        public ABLinqDataModelSampleModel()
         {
             Type contextType = typeof(tst_ablinqdatamodeltestContext);
-            object[] contextParameters = new object[] { connectionString };
+            object[] contextParameters = new object[] { };
 
             Initialize(contextType, contextParameters);
         }

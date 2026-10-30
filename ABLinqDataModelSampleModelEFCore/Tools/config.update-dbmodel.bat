@@ -17,13 +17,11 @@ set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters
 set SCAFFOLDPARAMS=--no-pluralize --use-database-names
 
-rem SED executable path
-set SEDBIN=Sed\sed.exe
 rem Context dir
 set CONTEXTDIR=Entity\Context
 rem Models dir
 set OUTPUTDIR=Entity\Models
 rem Base context folder
 set CONTEXTBASEDIR=..\Entity\Context
-rem Addition lines on SED replacement
-set ADDITIONALSEDREPLACEMENT=
+rem Additional code to insert after OnConfiguring
+set ADDITIONALONCONFIGURINGCODE=
