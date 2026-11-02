@@ -61,6 +61,21 @@ try {
         $content = $content.Insert($match.Index, $insertion)
     }
 
+    $contextName = [System.IO.Path]::GetFileNameWithoutExtension($contextPath)
+    $escapedContextName = [regex]::Escape($contextName)
+    $parameterlessConstructorPattern = [regex]("(?m)^[ \t]*public\s+" + $escapedContextName + "\s*\(\s*\)")
+    if (-not $parameterlessConstructorPattern.IsMatch($content)) {
+        $onConfiguringMatch = $onConfiguringPattern.Match($content)
+        $constructorIndent = $onModelCreatingPattern.Match($content).Groups['indent'].Value
+        $constructor = @(
+            ($constructorIndent + 'public ' + $contextName + '()'),
+            ($constructorIndent + '{'),
+            ($constructorIndent + '}'),
+            ''
+        ) -join $newline
+        $content = $content.Insert($onConfiguringMatch.Index, $constructor)
+    }
+
     $namedIndexPattern = [regex]'(?m)^(?<indent>[ \t]*)entity\.HasIndex\((?<expression>.*=>.*),\s*"(?<name>[^"]+)"\)'
     $namedIndexMatches = $namedIndexPattern.Matches($content)
     for ($i = $namedIndexMatches.Count - 1; $i -ge 0; $i--) {

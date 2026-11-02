@@ -1,5 +1,7 @@
-using AB.LinqDataModelSample.Model.Entity.Models;
+using System;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
+using AB.LinqDataModelSample.Model.Entity.Models;
 
 #nullable disable
 
@@ -23,8 +25,6 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
         {
             if (!optionsBuilder.IsConfigured)
             {
-                var x = System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"];
-
                 optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"]);
             }
         }
@@ -36,12 +36,12 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
                 entity.HasKey(e => e.blogs_id);
 
                 entity.HasIndex(e => e.blogs_title)
-#if NETFRAMEWORK
+                #if NETFRAMEWORK
                     .HasName("IX_blogs_title")
-#else
+                #else
                     .HasDatabaseName("IX_blogs_title")
-#endif
-
+                #endif
+                    
                     .IsUnique();
 
                 entity.Property(e => e.blogs_description)
@@ -59,12 +59,12 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
                 entity.HasKey(e => e.posts_id);
 
                 entity.HasIndex(e => e.posts_id)
-#if NETFRAMEWORK
+                #if NETFRAMEWORK
                     .HasName("IX_posts_title")
-#else
+                #else
                     .HasDatabaseName("IX_posts_title")
-#endif
-
+                #endif
+                    
                     .IsUnique();
 
                 entity.Property(e => e.posts_email)
