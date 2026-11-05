@@ -10,13 +10,26 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="NUnit" Version="4.3.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="NUnit" Version="3.14.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="NUnit" Version="4.3.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="EntityFramework" Version="6.5.2" />
     <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
     <ProjectReference Include="..\ABLinqDataModelSampleModel\ABLinqDataModelSampleModel.csproj" />
     <ProjectReference Include="..\ABLinqDataModelSampleModelEFFramework\ABLinqDataModelSampleModelEFFramework.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
-    <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="3.1.7" />
     <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
@@ -24,7 +37,6 @@
     <ProjectReference Include="..\ABLinqDataModelSampleModelEFCore\ABLinqDataModelSampleModelEFCore.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.3" />
     <ProjectReference Include="..\ABLinqDataModel\ABLinqDataModel.csproj" />
@@ -32,10 +44,6 @@
     <ProjectReference Include="..\ABLinqDataModelSampleModelEFCore\ABLinqDataModelSampleModelEFCore.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0">
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <Reference Include="System.Configuration" Condition="'$(TargetFramework)' == 'net472'" />
     <Reference Include="System.Data.Linq" Condition="'$(TargetFramework)' == 'net472'" />
     <None Update="App.config" />
