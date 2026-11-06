@@ -9,7 +9,7 @@ set CONFIGSTRING=%CONFIGSTRINGSECRET%
 rem Project path
 set PROJECT=..\ABLinqDataModelSampleModelEFCore.csproj
 rem Set the database name
-set DATABASE=tst_ablinqdatamodeltest
+set DATABASE=ablinqdatamodeltest
 rem Set the context name
 set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section

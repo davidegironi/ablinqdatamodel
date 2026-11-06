@@ -20,7 +20,7 @@ namespace AB.LinqDataModelSample.Model
         /// </summary>
         public ABLinqDataModelSampleModel()
         {
-            Type contextType = typeof(tst_ablinqdatamodeltestContext);
+            Type contextType = typeof(ablinqdatamodeltestContext);
             object[] contextParameters = new object[] { };
 
             Initialize(contextType, contextParameters);

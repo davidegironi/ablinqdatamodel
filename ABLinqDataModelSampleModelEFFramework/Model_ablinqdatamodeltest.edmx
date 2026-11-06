@@ -1,8 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
   <edmx:Runtime>
+    <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="tst_ablinqdatamodeltestModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="ablinqdatamodeltestContext.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="blogs">
           <Key>
             <PropertyRef Name="blogs_id" />
@@ -34,7 +36,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="tst_ablinqdatamodeltestModelStoreContainer">
+        <EntityContainer Name="ablinqdatamodeltestContextStoreContainer">
           <EntitySet Name="blogs" EntityType="Self.blogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="posts" EntityType="Self.posts" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_posts_blogs" Association="Self.FK_posts_blogs">
@@ -42,41 +44,35 @@
             <End Role="posts" EntitySet="posts" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="tst_ablinqdatamodeltestModel" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityContainer Name="tst_ablinqdatamodeltestContext" annotation:LazyLoadingEnabled="true" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
-          <EntitySet Name="blogs" EntityType="tst_ablinqdatamodeltestModel.blogs" />
-          <EntitySet Name="posts" EntityType="tst_ablinqdatamodeltestModel.posts" />
-          <AssociationSet Name="FK_posts_blogs" Association="tst_ablinqdatamodeltestModel.FK_posts_blogs">
-            <End Role="blogs" EntitySet="blogs" />
-            <End Role="posts" EntitySet="posts" />
-          </AssociationSet>
-        </EntityContainer>
+      <Schema Namespace="ablinqdatamodeltestModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="blogs">
           <Key>
             <PropertyRef Name="blogs_id" />
           </Key>
-          <Property Name="blogs_id" Type="Int32" Nullable="false" a:StoreGeneratedPattern="Identity" xmlns:a="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
-          <Property Name="blogs_title" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="blogs_description" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="posts" Relationship="tst_ablinqdatamodeltestModel.FK_posts_blogs" FromRole="blogs" ToRole="posts" />
+          <Property Name="blogs_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="blogs_title" Type="String" MaxLength="256" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="blogs_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="posts" Relationship="Self.FK_posts_blogs" FromRole="blogs" ToRole="posts" />
         </EntityType>
         <EntityType Name="posts">
           <Key>
             <PropertyRef Name="posts_id" />
           </Key>
-          <Property Name="posts_id" Type="Int32" Nullable="false" a:StoreGeneratedPattern="Identity" xmlns:a="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="posts_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="blogs_id" Type="Int32" Nullable="false" />
-          <Property Name="posts_title" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="posts_text" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="posts_username" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
-          <Property Name="posts_email" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="blogs" Relationship="tst_ablinqdatamodeltestModel.FK_posts_blogs" FromRole="posts" ToRole="blogs" />
+          <Property Name="posts_title" Type="String" MaxLength="256" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="posts_text" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="posts_username" Type="String" MaxLength="64" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="posts_email" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="blogs" Relationship="Self.FK_posts_blogs" FromRole="posts" ToRole="blogs" />
         </EntityType>
         <Association Name="FK_posts_blogs">
-          <End Type="tst_ablinqdatamodeltestModel.blogs" Role="blogs" Multiplicity="1" />
-          <End Type="tst_ablinqdatamodeltestModel.posts" Role="posts" Multiplicity="*" />
+          <End Role="blogs" Type="Self.blogs" Multiplicity="1" />
+          <End Role="posts" Type="Self.posts" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="blogs">
               <PropertyRef Name="blogs_id" />
@@ -86,29 +82,38 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        </Schema>
+        <EntityContainer Name="ablinqdatamodeltestContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="blogs" EntityType="Self.blogs" />
+          <EntitySet Name="posts" EntityType="Self.posts" />
+          <AssociationSet Name="FK_posts_blogs" Association="Self.FK_posts_blogs">
+            <End Role="blogs" EntitySet="blogs" />
+            <End Role="posts" EntitySet="posts" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
     </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="tst_ablinqdatamodeltestModelStoreContainer" CdmEntityContainer="tst_ablinqdatamodeltestContext">
+        <EntityContainerMapping StorageEntityContainer="ablinqdatamodeltestContextStoreContainer" CdmEntityContainer="ablinqdatamodeltestContext">
           <EntitySetMapping Name="blogs">
-            <EntityTypeMapping TypeName="tst_ablinqdatamodeltestModel.blogs">
+            <EntityTypeMapping TypeName="ablinqdatamodeltestModel.blogs">
               <MappingFragment StoreEntitySet="blogs">
-                <ScalarProperty Name="blogs_description" ColumnName="blogs_description" />
-                <ScalarProperty Name="blogs_title" ColumnName="blogs_title" />
                 <ScalarProperty Name="blogs_id" ColumnName="blogs_id" />
+                <ScalarProperty Name="blogs_title" ColumnName="blogs_title" />
+                <ScalarProperty Name="blogs_description" ColumnName="blogs_description" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="posts">
-            <EntityTypeMapping TypeName="tst_ablinqdatamodeltestModel.posts">
+            <EntityTypeMapping TypeName="ablinqdatamodeltestModel.posts">
               <MappingFragment StoreEntitySet="posts">
-                <ScalarProperty Name="posts_email" ColumnName="posts_email" />
-                <ScalarProperty Name="posts_username" ColumnName="posts_username" />
-                <ScalarProperty Name="posts_text" ColumnName="posts_text" />
-                <ScalarProperty Name="posts_title" ColumnName="posts_title" />
-                <ScalarProperty Name="blogs_id" ColumnName="blogs_id" />
                 <ScalarProperty Name="posts_id" ColumnName="posts_id" />
+                <ScalarProperty Name="blogs_id" ColumnName="blogs_id" />
+                <ScalarProperty Name="posts_title" ColumnName="posts_title" />
+                <ScalarProperty Name="posts_text" ColumnName="posts_text" />
+                <ScalarProperty Name="posts_username" ColumnName="posts_username" />
+                <ScalarProperty Name="posts_email" ColumnName="posts_email" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -116,21 +121,23 @@
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>
-  <edmx:Designer>
-    <edmx:Connection>
-      <edmx:DesignerInfoPropertySet>
-        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
-        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None" />
-      </edmx:DesignerInfoPropertySet>
-    </edmx:Connection>
-    <edmx:Options>
-      <edmx:DesignerInfoPropertySet>
-        <edmx:DesignerProperty Name="EnablePluralization" Value="false" />
-        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
-        <edmx:DesignerProperty Name="UseLegacyProvider" Value="False" />
-        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None" />
-      </edmx:DesignerInfoPropertySet>
-    </edmx:Options>
-    <edmx:Diagrams />
-  </edmx:Designer>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
 </edmx:Edmx>

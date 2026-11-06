@@ -7,13 +7,13 @@ using AB.LinqDataModelSample.Model.Entity.Models;
 
 namespace AB.LinqDataModelSample.Model.Entity.Context
 {
-    public partial class tst_ablinqdatamodeltestContext : DbContext
+    public partial class ablinqdatamodeltestContext : DbContext
     {
-        public tst_ablinqdatamodeltestContext()
+        public ablinqdatamodeltestContext()
         {
         }
 
-        public tst_ablinqdatamodeltestContext(DbContextOptions<tst_ablinqdatamodeltestContext> options)
+        public ablinqdatamodeltestContext(DbContextOptions<ablinqdatamodeltestContext> options)
             : base(options)
         {
         }
@@ -25,7 +25,7 @@ namespace AB.LinqDataModelSample.Model.Entity.Context
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"]);
+                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"]);
             }
         }
 

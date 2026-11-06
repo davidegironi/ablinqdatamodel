@@ -13,10 +13,10 @@ namespace AB.LinqDataModelSample.Model.Entity
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class tst_ablinqdatamodeltestContext : DbContext
+    public partial class ablinqdatamodeltestContext : DbContext
     {
-        public tst_ablinqdatamodeltestContext()
-            : base("name=tst_ablinqdatamodeltestContext")
+        public ablinqdatamodeltestContext()
+            : base("name=ablinqdatamodeltestContext")
         {
         }
     

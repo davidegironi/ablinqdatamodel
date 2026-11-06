@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="da4a7659cc274316a4fb2f1e95c6b1a2" Name="Diagram1">
-        <EntityTypeShape EntityType="tst_ablinqdatamodeltestModel.blogs" Width="1.5" PointX="0.75" PointY="1.25" />
-        <EntityTypeShape EntityType="tst_ablinqdatamodeltestModel.posts" Width="1.5" PointX="3" PointY="1" />
-        <AssociationConnector Association="tst_ablinqdatamodeltestModel.FK_posts_blogs" />
+      <Diagram DiagramId="709dfe6172a445598f2e4b37bdeaa63f" Name="Diagram1">
+        <EntityTypeShape EntityType="ablinqdatamodeltestModel.blogs" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ablinqdatamodeltestModel.posts" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="ablinqdatamodeltestModel.FK_posts_blogs" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

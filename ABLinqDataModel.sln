@@ -7,11 +7,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModel", "ABLinqDa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModelSampleModel.Test", "ABLinqDataModelSampleModel.Test\ABLinqDataModelSampleModel.Test.csproj", "{978809D0-7138-4905-8FBB-4918638281BB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModelSampleModelEFFramework", "ABLinqDataModelSampleModelEFFramework\ABLinqDataModelSampleModelEFFramework.csproj", "{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModelSampleModelEFCore", "ABLinqDataModelSampleModelEFCore\ABLinqDataModelSampleModelEFCore.csproj", "{F8799215-599D-41E5-B374-310CEC95CF48}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModelSampleModel", "ABLinqDataModelSampleModel\ABLinqDataModelSampleModel.csproj", "{A8D47E91-0A36-4FBC-953E-9D48D216C57B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLinqDataModelSampleModelEFFramework", "ABLinqDataModelSampleModelEFFramework\ABLinqDataModelSampleModelEFFramework.csproj", "{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -47,18 +47,6 @@ Global
 		{978809D0-7138-4905-8FBB-4918638281BB}.Release|x64.Build.0 = Release|Any CPU
 		{978809D0-7138-4905-8FBB-4918638281BB}.Release|x86.ActiveCfg = Release|Any CPU
 		{978809D0-7138-4905-8FBB-4918638281BB}.Release|x86.Build.0 = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|x64.Build.0 = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Debug|x86.Build.0 = Debug|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|x64.ActiveCfg = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|x64.Build.0 = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|x86.ActiveCfg = Release|Any CPU
-		{2E9D7245-0C96-41EE-A5E3-34C221CE28E7}.Release|x86.Build.0 = Release|Any CPU
 		{F8799215-599D-41E5-B374-310CEC95CF48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F8799215-599D-41E5-B374-310CEC95CF48}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F8799215-599D-41E5-B374-310CEC95CF48}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -83,6 +71,18 @@ Global
 		{A8D47E91-0A36-4FBC-953E-9D48D216C57B}.Release|x64.Build.0 = Release|Any CPU
 		{A8D47E91-0A36-4FBC-953E-9D48D216C57B}.Release|x86.ActiveCfg = Release|Any CPU
 		{A8D47E91-0A36-4FBC-953E-9D48D216C57B}.Release|x86.Build.0 = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|x64.Build.0 = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Debug|x86.Build.0 = Debug|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|Any CPU.Build.0 = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|x64.ActiveCfg = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|x64.Build.0 = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|x86.ActiveCfg = Release|Any CPU
+		{538456FD-D8B5-40D5-BB0B-F277DF1FBF34}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

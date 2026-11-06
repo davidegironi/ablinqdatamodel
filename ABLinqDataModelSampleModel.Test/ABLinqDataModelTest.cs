@@ -36,7 +36,7 @@ namespace AB.LinqDataModelSample.Model.Test
         public void ClearData()
         {
             SqlConnection sqlConnection = new SqlConnection();
-            sqlConnection.ConnectionString = ConfigurationManager.AppSettings["tst_ablinqdatamodeltestConnectionString"];
+            sqlConnection.ConnectionString = ConfigurationManager.AppSettings["ablinqdatamodeltestConnectionString"];
             sqlConnection.Open();
 
             new SqlCommand(@"DELETE FROM posts", sqlConnection).ExecuteNonQuery();
