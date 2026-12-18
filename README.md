@@ -1,7 +1,7 @@
 About
 ===
 
-**ABLinqDataModel** is a generic data model for LINQ Data.
+**ABLinqDataModel** provides a generic repository layer for LINQ-backed data sources.
 
 ## Development
 
