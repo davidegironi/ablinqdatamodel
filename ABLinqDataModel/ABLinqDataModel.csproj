@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.LinqData.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32417.1</Version>
-    <AssemblyVersion>1.2.32417.1</AssemblyVersion>
-    <FileVersion>1.2.32417.1</FileVersion>
-    <PackageVersion>1.2.32417.1</PackageVersion>
+    <Version>1.2.32418.1</Version>
+    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
+    <FileVersion>1.2.32418.1</FileVersion>
+    <PackageVersion>1.2.32418.1</PackageVersion>
     <AssemblyTitle>ABLinqDataModel</AssemblyTitle>
     <Title>LINQ Data Model</Title>
     <Product>LINQ Data Model</Product>
@@ -14,10 +14,10 @@
     <Authors>Davide Gironi</Authors>
     <Company>AvioBrain</Company>
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
-    <RepositoryUrl>https://github.com/davidegironi/ablinqdata</RepositoryUrl>
+    <RepositoryUrl>https://github.com/davidegironi/ablinqdatamodel</RepositoryUrl>
     <PackageId>AvioBrain.LinqDataModel</PackageId>
     <PackageTags>data, linq datamodel, generic model</PackageTags>
-    <PackageProjectUrl>https://github.com/davidegironi/ablinqdata</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/davidegironi/ablinqdatamodel</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageIcon>ico_dmllib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
