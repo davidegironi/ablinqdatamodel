@@ -16,7 +16,7 @@ Legacy packages.config projects: ABLinqDataModelSampleModelEFFramework.csproj. O
 | Azure.Identity | 1.11.4 | Transitive | net8.0 | ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | Azure.Identity | 1.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | Azure.Identity | 1.7.0 | Transitive | net8.0 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
-| EntityFramework | 6.2.0 | Direct (packages.config) | net472 | ABLinqDataModelSampleModelEFFramework.csproj | http://go.microsoft.com/fwlink/?LinkID=262998 | URL only; manual review required |
+| EntityFramework | 6.2.0 | Direct (packages.config) | net472 | ABLinqDataModelSampleModelEFFramework.csproj | Not found in local NuGet metadata | Manual review required |
 | EntityFramework | 6.5.2 | Direct | net472 | ABLinqDataModel.csproj, ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | Humanizer.Core | 2.14.1 | Transitive | net8.0 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Humanizer.Core | 2.8.26 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
@@ -126,7 +126,7 @@ Legacy packages.config projects: ABLinqDataModelSampleModelEFFramework.csproj. O
 | Microsoft.Win32.SystemEvents | 6.0.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Mono.TextTemplating | 2.2.1 | Transitive | net8.0 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
 | NETStandard.Library | 2.0.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | https://github.com/dotnet/standard/blob/master/LICENSE.TXT | URL only; manual review required |
-| Newtonsoft.Json | 10.0.1 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | Not found in local NuGet metadata | Manual review required |
+| Newtonsoft.Json | 10.0.1 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md | URL only; manual review required |
 | Newtonsoft.Json | 13.0.1 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | NUnit | 3.14.0 | Direct | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | Package license file: LICENSE.txt | License file found in NuGet cache; not copied |
 | NUnit | 5.0.0 | Direct | net472, net8.0 | ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
@@ -192,7 +192,7 @@ Legacy packages.config projects: ABLinqDataModelSampleModelEFFramework.csproj. O
 | System.Reflection.Emit.Lightweight | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Reflection.Emit | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Reflection.Extensions | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
-| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | Not found in local NuGet metadata | Manual review required |
+| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Reflection.Metadata | 6.0.1 | Transitive | net8.0 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
 | System.Reflection.Metadata | 8.0.0 | Transitive | net472 | ABLinqDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | System.Reflection.Primitives | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
@@ -213,7 +213,7 @@ Legacy packages.config projects: ABLinqDataModelSampleModelEFFramework.csproj. O
 | System.Runtime.Serialization.Primitives | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Runtime | 4.3.0 | Transitive | net8.0, netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Security.AccessControl | 6.0.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.Cryptography.Cng | 4.5.0 | Transitive | net8.0, netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | Not found in local NuGet metadata | Manual review required |
+| System.Security.Cryptography.Cng | 4.5.0 | Transitive | net8.0, netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Security.Cryptography.Cng | 5.0.0 | Transitive | net8.0 | ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
 | System.Security.Cryptography.Primitives | 4.3.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModelEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Security.Cryptography.ProtectedData | 6.0.0 | Transitive | netcoreapp3.1 | ABLinqDataModelSampleModel.Test.csproj, ABLinqDataModelSampleModelEFCore.csproj | MIT | NuGet expression; verify package terms |
